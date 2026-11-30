@@ -1,3 +1,17 @@
+## 1.2.1
+
+* Native Deepdots SDK 0.7.15 (was 0.7.13). **Needs 0.7.15 published on Maven Central and
+  DeepdotsSDK-SPM first.** No change to the plugin API. Changes that reach Flutter apps:
+  * Popup size and page blocking from the Admin (DD-334): `style.size: "small"` gives a
+    smaller card, and `style.blockPage: false` with a position other than center leaves the app
+    behind usable (no scrim). New positions `top` and `bottom`.
+  * With `contactAttributes`, the popups request waits for the contact to be saved (at most
+    1.5 s), so exclusions by email, domain or attribute apply from the first screen (DD-561).
+  * Survey SDK 2.2.48: jump rules follow the Admin order (DD-483), the AI follow-up question
+    uses the survey language and matrix rows are translated (DD-495), long words wrap.
+  * From 0.7.14: the end of the survey is no longer hidden when the popup has a logo, the logo
+    folds away while the keyboard is open, and iPads are reported as iOS.
+
 ## 1.2.0
 
 * Native Deepdots SDK 0.7.13 (was 0.7.11). **Needs 0.7.13 published on Maven Central and
