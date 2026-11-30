@@ -34,7 +34,7 @@ import 'package:flutter/material.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await DeepdotsPopups.init(publicKey: '<your public key>');
+  await DeepdotsPopups.init(key: '<your app key>'); // Integrations › Analytics
   runApp(MaterialApp(
     // Reports named routes to the SDK: page targeting, time on page and exit triggers.
     navigatorObservers: [DeepdotsNavigatorObserver()],
@@ -57,7 +57,7 @@ scrollable body wrapped in `DeepdotsScrollListener`.
 
 | Call | What it does |
 |---|---|
-| `init(publicKey:, userId:, language:, environment:, trackingEnabled:, …)` | Starts the SDK and loads the popups of the account. |
+| `init(key:, userId:, language:, environment:, trackingEnabled:, …)` | Starts the SDK and loads the popups of the account. `key` is the app key of your Analytics: one key for analytics, popups and contacts. The old `publicKey`, `analyticsPublicKey` and `analyticsIntegration` still work and win when passed. |
 | `setPath(path)` | Reports the current screen when you do not use named routes. |
 | `triggerEvent(name)` / `triggerClick(id)` | Shows the popup configured on that event or click, if the user is eligible. |
 | `triggerSurvey(surveyId)` | Shows a survey's popup, respecting targeting and cooldown. |

@@ -89,6 +89,9 @@ class DeepdotsPopups {
 
   /// Inicializa el SDK nativo. Idempotente: una segunda llamada no hace nada.
   ///
+  /// - [key]: clave de la app de tu Analytics (Integrations › Analytics). Una sola clave para
+  ///   analytics, popups y contactos: con ella no hacen falta [publicKey], [analyticsPublicKey]
+  ///   ni [analyticsIntegration]. Las claves antiguas siguen funcionando y, si se pasan, ganan.
   /// - [language]: idioma inicial; se cambia después con [setLanguage].
   /// - [renderChrome]: con `false` el popup se pinta sin scrim ni tarjeta (el host pone el
   ///   marco). `null` = valor por defecto del SDK (`true`).
@@ -104,7 +107,8 @@ class DeepdotsPopups {
   /// - [appearance]: modo claro/oscuro (ver [DeepdotsAppearance]); `null` = deciden los colores
   ///   del Style. Se cambia después con [setAppearance].
   static Future<void> init({
-    required String publicKey,
+    String? key,
+    String? publicKey,
     DeepdotsEnvironment environment = DeepdotsEnvironment.production,
     String? userId,
     String? language,
@@ -119,16 +123,25 @@ class DeepdotsPopups {
     Map<String, Object?>? metadata,
     DeepdotsAppearance? appearance,
   }) async {
+    // DD-592: la clave de la app rellena lo que el host no pase. La API la acepta como clave
+    // del popup, del producto y como integración.
+    final appKey = key?.trim();
+    final hasKey = appKey != null && appKey.isNotEmpty;
+    final popupKey = (publicKey != null && publicKey.isNotEmpty) ? publicKey : (hasKey ? appKey : null);
+    if (popupKey == null) {
+      throw ArgumentError('DeepdotsPopups.init needs key (or the old publicKey)');
+    }
+    final useAppKeyForAnalytics = hasKey && analyticsPublicKey == null && analyticsIntegration == null;
     _channel.setMethodCallHandler(_onNativeCall);
     await _channel.invokeMethod<void>('init', {
-      'publicKey': publicKey,
+      'publicKey': popupKey,
       'environment': environment.name,
       'userId': userId,
       'language': language,
       'debug': debug,
       'trackingEnabled': trackingEnabled,
-      'analyticsPublicKey': analyticsPublicKey,
-      'analyticsIntegration': analyticsIntegration,
+      'analyticsPublicKey': useAppKeyForAnalytics ? appKey : analyticsPublicKey,
+      'analyticsIntegration': useAppKeyForAnalytics ? appKey : analyticsIntegration,
       'contactAttributes': contactAttributes,
       'geolocation': geolocation,
       'renderChrome': renderChrome,

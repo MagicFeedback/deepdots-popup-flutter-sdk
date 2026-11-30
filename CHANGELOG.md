@@ -1,3 +1,11 @@
+## Unreleased
+
+* `init(key: ...)`: one app key for analytics, popups and contacts (DD-592). It replaces
+  `publicKey`, `analyticsPublicKey` and `analyticsIntegration`, which still work and win when
+  passed. `publicKey` is no longer required (one of `key` or `publicKey` is). Dart only: it works
+  with the current native SDK. Needs the API that resolves the app key (MagicFeedback_API#963)
+  in production before release.
+
 ## 1.2.0
 
 * Native Deepdots SDK 0.7.13 (was 0.7.11). **Needs 0.7.13 published on Maven Central and
