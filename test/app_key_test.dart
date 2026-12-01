@@ -22,7 +22,8 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
-  Map initArgs() => calls.firstWhere((c) => c.method == 'init').arguments as Map;
+  Map initArgs() =>
+      calls.firstWhere((c) => c.method == 'init').arguments as Map;
 
   test('key alone fills publicKey and analytics', () async {
     await DeepdotsPopups.init(key: 'app-1');
@@ -33,14 +34,20 @@ void main() {
 
   test('old keys win over key', () async {
     await DeepdotsPopups.init(
-        key: 'app-1', publicKey: 'pk-old', analyticsPublicKey: 'prod-old', analyticsIntegration: 'int-old');
+        key: 'app-1',
+        publicKey: 'pk-old',
+        analyticsPublicKey: 'prod-old',
+        analyticsIntegration: 'int-old');
     expect(initArgs()['publicKey'], 'pk-old');
     expect(initArgs()['analyticsPublicKey'], 'prod-old');
     expect(initArgs()['analyticsIntegration'], 'int-old');
   });
 
   test('the 3 old keys alone work as before', () async {
-    await DeepdotsPopups.init(publicKey: 'pk-old', analyticsPublicKey: 'prod-old', analyticsIntegration: 'int-old');
+    await DeepdotsPopups.init(
+        publicKey: 'pk-old',
+        analyticsPublicKey: 'prod-old',
+        analyticsIntegration: 'int-old');
     expect(initArgs()['publicKey'], 'pk-old');
     expect(initArgs()['analyticsIntegration'], 'int-old');
   });

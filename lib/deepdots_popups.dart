@@ -127,11 +127,15 @@ class DeepdotsPopups {
     // del popup, del producto y como integración.
     final appKey = key?.trim();
     final hasKey = appKey != null && appKey.isNotEmpty;
-    final popupKey = (publicKey != null && publicKey.isNotEmpty) ? publicKey : (hasKey ? appKey : null);
+    final popupKey = (publicKey != null && publicKey.isNotEmpty)
+        ? publicKey
+        : (hasKey ? appKey : null);
     if (popupKey == null) {
-      throw ArgumentError('DeepdotsPopups.init needs key (or the old publicKey)');
+      throw ArgumentError(
+          'DeepdotsPopups.init needs key (or the old publicKey)');
     }
-    final useAppKeyForAnalytics = hasKey && analyticsPublicKey == null && analyticsIntegration == null;
+    final useAppKeyForAnalytics =
+        hasKey && analyticsPublicKey == null && analyticsIntegration == null;
     _channel.setMethodCallHandler(_onNativeCall);
     await _channel.invokeMethod<void>('init', {
       'publicKey': popupKey,
@@ -141,7 +145,8 @@ class DeepdotsPopups {
       'debug': debug,
       'trackingEnabled': trackingEnabled,
       'analyticsPublicKey': useAppKeyForAnalytics ? appKey : analyticsPublicKey,
-      'analyticsIntegration': useAppKeyForAnalytics ? appKey : analyticsIntegration,
+      'analyticsIntegration':
+          useAppKeyForAnalytics ? appKey : analyticsIntegration,
       'contactAttributes': contactAttributes,
       'geolocation': geolocation,
       'renderChrome': renderChrome,
