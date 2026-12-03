@@ -1,3 +1,11 @@
+## 1.3.0
+
+* One app key (DD-592): `DeepdotsPopups.init(key: ...)` takes the app's SDK key from the Admin,
+  the same one web (1.25.0) and native (0.8.0) use. The old `publicKey` still
+  works.
+* Native Deepdots SDK 0.8.0 (was 0.7.13). **Needs 0.8.0 on Maven Central and DeepdotsSDK-SPM
+  first** (both are published).
+
 ## Unreleased
 
 * `init(key: ...)`: one app key for analytics, popups and contacts (DD-592). It replaces
