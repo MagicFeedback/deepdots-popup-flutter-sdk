@@ -3,8 +3,8 @@ require 'fileutils'
 
 # SDK nativo de Deepdots (KMP). Mismo zip y checksum que el paquete SPM
 # (MagicFeedback/DeepdotsSDK-SPM); la versión tiene que coincidir con la de Package.swift.
-DEEPDOTS_SDK_VERSION = '0.7.13'
-DEEPDOTS_SDK_SHA256 = '0c3495013bbfbec03a6d9816445aaf7149c23a5ecf7b6b0ec0985cf6c3eba95a'
+DEEPDOTS_SDK_VERSION = '0.8.0'
+DEEPDOTS_SDK_SHA256 = '35014f505d9e239bd15c59e4b60355628adf78db14969d264096e4317d60a246'
 DEEPDOTS_SDK_URL = "https://github.com/MagicFeedback/DeepdotsSDK-SPM/releases/download/#{DEEPDOTS_SDK_VERSION}/DeepdotsSDK-#{DEEPDOTS_SDK_VERSION}.xcframework.zip"
 
 # Flutter instala los plugins como pods locales (`:path`), y CocoaPods no ejecuta
