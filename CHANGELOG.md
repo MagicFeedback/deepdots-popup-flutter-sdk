@@ -1,3 +1,10 @@
+## 1.3.1
+
+* Native Deepdots SDK 0.8.1 (was 0.8.0), published on Maven Central and DeepdotsSDK-SPM. It brings
+  the app's "Collect analytics" switch (DD-828): when it is off in the Admin, the SDK sends no
+  analytics (sessions, screens, events, metrics, crashes) while popups, their answers and contacts
+  keep working. Nothing to change in the app.
+
 ## 1.3.0
 
 * One app key (DD-592): `DeepdotsPopups.init(key: ...)` takes the app's SDK key from the Admin,
