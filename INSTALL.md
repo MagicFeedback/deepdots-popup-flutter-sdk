@@ -6,8 +6,8 @@ plugin exposes them to Dart and wires in Flutter's navigation and app lifecycle.
 
 | | |
 |---|---|
-| Plugin | `1.3.0` |
-| Native SDK | `0.8.0` (Android: Maven Central; iOS: Swift Package Manager or CocoaPods) |
+| Plugin | `1.3.1` |
+| Native SDK | `0.8.1` (Android: Maven Central; iOS: Swift Package Manager or CocoaPods) |
 | Flutter | 3.24 or later (Dart 3.5). Build checked on every stable release from 3.24 to 3.47 |
 | Android | minSdk 24, compileSdk 36; Android Gradle plugin 8.9.1, Gradle 8.11.1, Kotlin 2.1 or later |
 | iOS | 13.0 or later; Swift Package Manager needs Flutter 3.41 or later, CocoaPods works on all |
@@ -21,10 +21,10 @@ dependencies:
   deepdots_popups:
     git:
       url: https://github.com/MagicFeedback/deepdots-popup-flutter-sdk.git
-      ref: v1.3.0
+      ref: v1.3.1
 ```
 
-pub.dev (`flutter pub add deepdots_popups`, `^1.3.0`) comes once the package is published there.
+pub.dev (`flutter pub add deepdots_popups`, `^1.3.1`) comes once the package is published there.
 
 ```bash
 flutter pub get
