@@ -185,12 +185,26 @@ public class DeepdotsPopupsPlugin: NSObject, FlutterPlugin {
       contactAttributes: kotlinMap(args["contactAttributes"]),
       renderChrome: (args["renderChrome"] as? Bool).map { KotlinBoolean(bool: $0) },
       showProgressBar: (args["showProgressBar"] as? Bool).map { KotlinBoolean(bool: $0) },
-      metadata: metadata.isEmpty ? nil : metadata
+      metadata: metadata.isEmpty ? nil : metadata,
+      appearance: nil,
+      key: nil,
+      // DD-1161: el plugin ya lleva el ciclo de vida (AppLifecycleListener) y las pantallas
+      // (setPath) desde Dart; el nativo no los detecta también, o el fin de sesión iría doble y la
+      // vista de Flutter saldría como pantalla. `errors` sigue a `autoTrack.errors` de Dart:
+      // crashes nativos (Kotlin/ObjC) no capturados.
+      autoTrack: AutoTrack(
+        lifecycle: false,
+        screens: false,
+        scroll: false,
+        clicks: false,
+        errors: args["autoTrackErrors"] as? Bool ?? true
+      ),
+      screenName: nil
     )
     let instance = DeepdotsSDK.DeepdotsPopups()
     instance.initialize(options: options)
-    // Modo claro/oscuro (DD-243). Desde Swift el constructor sin `appearance` sigue siendo el
-    // que se usa (todos los parámetros a mano), así que se aplica justo después de inicializar.
+    // Modo claro/oscuro (DD-243): se aplica justo después de inicializar, como hasta 0.8.x.
+    // `appearance: nil` arriba no cambia nada mientras se haga aquí.
     if let requested = appearanceOf(args["appearance"] as? String) { appearance = requested }
     if appearance != nil { instance.setAppearance(appearance: appearance) }
     for event in Event.entries {

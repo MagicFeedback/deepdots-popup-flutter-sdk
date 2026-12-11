@@ -248,6 +248,9 @@ class DeepdotsPopups {
       'showProgressBar': showProgressBar,
       'metadata': metadata,
       'appearance': appearance?.name,
+      // Crashes nativos no capturados (nativo ≥ 0.9.0). Lifecycle y pantallas van siempre
+      // apagados en el nativo: los lleva este plugin.
+      'autoTrackErrors': _autoTrack.errors,
       // El nativo lo declara como wrapper: `deepdots_sdk=flutter@<versión>` en respuestas y
       // analítica, con el núcleo nativo en `deepdots_sdk_core`.
       'sdkName': 'flutter',

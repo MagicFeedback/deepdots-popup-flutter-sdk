@@ -7,6 +7,7 @@ import com.deepdots.sdk.DeepdotsPopups
 import com.deepdots.sdk.SdkIdentity
 import com.deepdots.sdk.analytics.AnalyticsKeys
 import com.deepdots.sdk.models.Appearance
+import com.deepdots.sdk.models.AutoTrack
 import com.deepdots.sdk.models.Environment
 import com.deepdots.sdk.models.Event
 import com.deepdots.sdk.models.EventData
@@ -195,6 +196,17 @@ class DeepdotsPopupsPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
             showProgressBar = call.argument<Boolean>("showProgressBar"),
             appearance = appearanceOf(call.argument<String>("appearance")) ?: appearance,
             onFeedbackSession = { session -> emitFeedbackSession(session) },
+            // DD-1161: el ciclo de vida y las pantallas los lleva el plugin desde Dart
+            // (AppLifecycleListener y setPath); si el nativo también los detectara, el fin de sesión
+            // iría doble y la FlutterActivity saldría como pantalla. `errors` sigue a
+            // `autoTrack.errors` de Dart: crashes nativos no capturados.
+            autoTrack = AutoTrack(
+                lifecycle = false,
+                screens = false,
+                scroll = false,
+                clicks = false,
+                errors = call.argument<Boolean>("autoTrackErrors") ?: true,
+            ),
         )
         val instance = DeepdotsPopups()
         instance.init(options)

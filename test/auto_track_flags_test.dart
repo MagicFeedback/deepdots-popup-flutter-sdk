@@ -42,6 +42,16 @@ void main() {
     expect(DeepdotsPopups.autoTrack, const DeepdotsAutoTrack(screens: false));
   });
 
+  test('init() pasa autoTrack.errors al nativo como autoTrackErrors', () async {
+    await DeepdotsPopups.init(publicKey: 'k');
+    expect((calls.single.arguments as Map)['autoTrackErrors'], isTrue);
+    DeepdotsPopups.debugReset();
+    calls.clear();
+    await DeepdotsPopups.init(
+        publicKey: 'k', autoTrack: const DeepdotsAutoTrack(errors: false));
+    expect((calls.single.arguments as Map)['autoTrackErrors'], isFalse);
+  });
+
   group('lifecycle', () {
     Future<void> goBackgroundAndBack(WidgetTester tester) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
