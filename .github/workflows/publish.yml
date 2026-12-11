@@ -13,6 +13,9 @@ concurrency:
   group: publish
   cancel-in-progress: false
 
+env:
+  FLUTTER_VERSION: "3.47.6" # keep equal to ci.yml
+
 jobs:
   publish:
     name: Publish ${{ github.ref_name }}
@@ -30,8 +33,12 @@ jobs:
       # Sets up pub's credentials with the OIDC token (it also installs Dart; Flutter's comes next
       # and takes over the PATH).
       - uses: dart-lang/setup-dart@v1
+      # Same Flutter as ci.yml (FLUTTER_VERSION): the tag publishes what CI already analysed and
+      # tested. On unpinned stable, 3.48 marks package:flutter/material.dart as deprecated and
+      # `flutter analyze` failed v1.3.1 on the example app and tests (not lib/). Bump both together.
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - name: Tag matches the version in pubspec.yaml
