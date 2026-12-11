@@ -1,3 +1,19 @@
+## Unreleased
+
+* Uncaught Dart errors reach Deepdots with no host code. `init()` installs `FlutterError.onError`
+  (framework errors, reported as `error`) and `PlatformDispatcher.instance.onError` (uncaught
+  async errors, reported as `fatal`), both with `handled: false`. It installs them once and always
+  calls the handlers that were there before, so Sentry, Crashlytics or your own handler keep
+  receiving every error. Errors marked `silent` by Flutter are not reported.
+* New `autoTrack` option in `init()`: `DeepdotsAutoTrack(lifecycle:, screens:, scroll:, clicks:,
+  errors:)`, all `true` by default, same names as in the other Deepdots SDKs. `errors: false`
+  installs no error handler, `lifecycle: false` adds no `AppLifecycleListener`, `screens: false`
+  makes `DeepdotsNavigatorObserver` send nothing and `scroll: false` does the same for
+  `DeepdotsScrollListener`. Manual `setPath()` and `onScroll()` keep working. `clicks` changes
+  nothing in Flutter: clicks always go through `triggerClick()`.
+* No duplicates if you already call `reportError()` from your own error handlers: the same error
+  object is sent once (5 s window).
+
 ## 1.3.2
 
 * Native Deepdots SDK 0.8.2 (was 0.8.1), published on Maven Central and DeepdotsSDK-SPM. When the app
