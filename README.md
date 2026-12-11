@@ -77,6 +77,11 @@ that were set before (Sentry, Crashlytics, your own), so they keep receiving eve
 `init()` after those tools are set up. If your handlers already call `DeepdotsPopups.reportError`,
 the same error is sent only once. `reportError` stays for errors you catch yourself.
 
+If your app runs inside `runZonedGuarded` (the older Sentry and Crashlytics setup), uncaught async
+errors go to that zone's handler and never reach `PlatformDispatcher.onError`, so the plugin does
+not see them. Call `DeepdotsPopups.reportError(error, stackTrace: stack)` from the zone handler,
+or move to `PlatformDispatcher.instance.onError`, which both tools now recommend.
+
 ## API
 
 | Call | What it does |
