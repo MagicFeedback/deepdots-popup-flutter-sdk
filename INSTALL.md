@@ -6,30 +6,29 @@ plugin exposes them to Dart and wires in Flutter's navigation and app lifecycle.
 
 | | |
 |---|---|
-| Plugin | `1.0.0` |
-| Native SDK | `0.7.9` (Android: Maven Central; iOS: Swift Package Manager or CocoaPods) |
+| Plugin | `1.3.2` |
+| Native SDK | `0.8.2` (Android: Maven Central; iOS: Swift Package Manager or CocoaPods) |
 | Flutter | 3.24 or later (Dart 3.5). Build checked on every stable release from 3.24 to 3.47 |
 | Android | minSdk 24, compileSdk 36; Android Gradle plugin 8.9.1, Gradle 8.11.1, Kotlin 2.1 or later |
 | iOS | 13.0 or later; Swift Package Manager needs Flutter 3.41 or later, CocoaPods works on all |
 
 ## 1. Add the dependency
 
-The plugin is installed from git, pinned to a release tag:
+Install it from GitHub, pinned to a release tag. Change the tag to update:
 
 ```yaml
-# pubspec.yaml
 dependencies:
   deepdots_popups:
     git:
       url: https://github.com/MagicFeedback/deepdots-popup-flutter-sdk.git
-      ref: v1.0.0
+      ref: v1.3.2
 ```
+
+pub.dev (`flutter pub add deepdots_popups`, `^1.3.2`) comes once the package is published there.
 
 ```bash
 flutter pub get
 ```
-
-Always pin `ref` to a tag. Updating is a matter of changing the tag.
 
 ## 2. Platform setup
 
@@ -171,5 +170,4 @@ setting in a release build.
   popup back: the native SDK waits only for native dialogs, so a popup on a timer (for example 5 s
   after launch) can open over your own consent dialog. If your app asks for consent at start, call
   `DeepdotsPopups.init()` after the user answers it.
-- Installed from git only (not on pub.dev yet).
 - Flutter 3.24 to 3.32: the Android toolchain changes of step 2 are needed.

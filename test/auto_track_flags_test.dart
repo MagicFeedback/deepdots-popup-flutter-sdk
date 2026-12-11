@@ -11,7 +11,8 @@ void main() {
 
   setUp(() {
     calls.clear();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
       return null;
     });
@@ -21,16 +22,22 @@ void main() {
 
   List<String> methods() => [for (final c in calls) c.method];
 
-  test('DeepdotsAutoTrack: todo activado por defecto, none() lo apaga todo', () {
+  test('DeepdotsAutoTrack: todo activado por defecto, none() lo apaga todo',
+      () {
     const all = DeepdotsAutoTrack();
-    expect([all.lifecycle, all.screens, all.scroll, all.clicks, all.errors], everyElement(isTrue));
+    expect([all.lifecycle, all.screens, all.scroll, all.clicks, all.errors],
+        everyElement(isTrue));
     const none = DeepdotsAutoTrack.none();
-    expect([none.lifecycle, none.screens, none.scroll, none.clicks, none.errors], everyElement(isFalse));
-    expect(const DeepdotsAutoTrack(errors: false), const DeepdotsAutoTrack(errors: false));
+    expect(
+        [none.lifecycle, none.screens, none.scroll, none.clicks, none.errors],
+        everyElement(isFalse));
+    expect(const DeepdotsAutoTrack(errors: false),
+        const DeepdotsAutoTrack(errors: false));
   });
 
   test('el autoTrack del primer init() es el que cuenta', () async {
-    await DeepdotsPopups.init(publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
+    await DeepdotsPopups.init(
+        publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
     await DeepdotsPopups.init(publicKey: 'k');
     expect(DeepdotsPopups.autoTrack, const DeepdotsAutoTrack(screens: false));
   });
@@ -46,14 +53,16 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('por defecto envía onBackground / onForeground', (tester) async {
+    testWidgets('por defecto envía onBackground / onForeground',
+        (tester) async {
       await DeepdotsPopups.init(publicKey: 'k');
       await goBackgroundAndBack(tester);
       expect(methods(), ['onBackground', 'onForeground']);
     });
 
     testWidgets('con lifecycle: false no envía nada', (tester) async {
-      await DeepdotsPopups.init(publicKey: 'k', autoTrack: const DeepdotsAutoTrack(lifecycle: false));
+      await DeepdotsPopups.init(
+          publicKey: 'k', autoTrack: const DeepdotsAutoTrack(lifecycle: false));
       await goBackgroundAndBack(tester);
       expect(methods(), isEmpty);
     });
@@ -71,9 +80,14 @@ void main() {
       ));
     }
 
-    List<String> paths() => [for (final c in calls.where((c) => c.method == 'setPath')) (c.arguments as Map)['path'] as String];
+    List<String> paths() => [
+          for (final c in calls.where((c) => c.method == 'setPath'))
+            (c.arguments as Map)['path'] as String
+        ];
 
-    testWidgets('por defecto el observer envía la ruta inicial (guardada antes de init) y las siguientes', (tester) async {
+    testWidgets(
+        'por defecto el observer envía la ruta inicial (guardada antes de init) y las siguientes',
+        (tester) async {
       await pumpApp(tester);
       await DeepdotsPopups.init(publicKey: 'k');
       tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/cart');
@@ -81,9 +95,12 @@ void main() {
       expect(paths(), ['/home', '/cart']);
     });
 
-    testWidgets('con screens: false el observer no envía nada, setPath manual sí', (tester) async {
+    testWidgets(
+        'con screens: false el observer no envía nada, setPath manual sí',
+        (tester) async {
       await pumpApp(tester);
-      await DeepdotsPopups.init(publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
+      await DeepdotsPopups.init(
+          publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
       tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/cart');
       await tester.pumpAndSettle();
       expect(paths(), isEmpty);
@@ -92,9 +109,12 @@ void main() {
       expect(paths(), ['/manual']);
     });
 
-    testWidgets('con screens: false se envía un setPath manual hecho antes de init', (tester) async {
+    testWidgets(
+        'con screens: false se envía un setPath manual hecho antes de init',
+        (tester) async {
       await DeepdotsPopups.setPath('/manual-before-init');
-      await DeepdotsPopups.init(publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
+      await DeepdotsPopups.init(
+          publicKey: 'k', autoTrack: const DeepdotsAutoTrack(screens: false));
       expect(paths(), ['/manual-before-init']);
     });
   });
@@ -125,8 +145,11 @@ void main() {
       expect(methods(), ['onScroll']);
     });
 
-    testWidgets('con scroll: false el listener no envía nada, onScroll manual sí', (tester) async {
-      await DeepdotsPopups.init(publicKey: 'k', autoTrack: const DeepdotsAutoTrack(scroll: false));
+    testWidgets(
+        'con scroll: false el listener no envía nada, onScroll manual sí',
+        (tester) async {
+      await DeepdotsPopups.init(
+          publicKey: 'k', autoTrack: const DeepdotsAutoTrack(scroll: false));
       final controller = await pumpList(tester);
       calls.clear();
       controller.jumpTo(700);

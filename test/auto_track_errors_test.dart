@@ -29,7 +29,8 @@ void main() {
     previousPlatformErrors.clear();
     originalFlutterOnError = FlutterError.onError;
     originalPlatformOnError = PlatformDispatcher.instance.onError;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
       return null;
     });
@@ -41,10 +42,13 @@ void main() {
     PlatformDispatcher.instance.onError = originalPlatformOnError;
   });
 
-  List<Map<Object?, Object?>> reported() =>
-      [for (final c in calls.where((c) => c.method == 'reportError')) c.arguments as Map];
+  List<Map<Object?, Object?>> reported() => [
+        for (final c in calls.where((c) => c.method == 'reportError'))
+          c.arguments as Map
+      ];
 
-  FlutterErrorDetails details(Object error, {bool silent = false}) => FlutterErrorDetails(
+  FlutterErrorDetails details(Object error, {bool silent = false}) =>
+      FlutterErrorDetails(
         exception: error,
         stack: StackTrace.current,
         library: 'widgets library',
@@ -73,7 +77,8 @@ void main() {
 
     test('PlatformDispatcher.onError reporta el error como fatal', () async {
       await DeepdotsPopups.init(publicKey: 'test-key');
-      PlatformDispatcher.instance.onError!(ArgumentError('async'), StackTrace.current);
+      PlatformDispatcher.instance.onError!(
+          ArgumentError('async'), StackTrace.current);
       await Future<void>.delayed(Duration.zero);
 
       final r = reported().single;
@@ -105,12 +110,19 @@ void main() {
 
     test('un fallo del canal no lanza otro error desde el handler', () async {
       await DeepdotsPopups.init(publicKey: 'test-key');
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-        if (call.method == 'reportError') throw PlatformException(code: 'not_initialized');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'reportError') {
+          throw PlatformException(code: 'not_initialized');
+        }
         return null;
       });
-      expect(() => FlutterError.onError!(details(StateError('x'))), returnsNormally);
-      expect(PlatformDispatcher.instance.onError!(StateError('y'), StackTrace.current), isFalse);
+      expect(() => FlutterError.onError!(details(StateError('x'))),
+          returnsNormally);
+      expect(
+          PlatformDispatcher.instance.onError!(
+              StateError('y'), StackTrace.current),
+          isFalse);
       await Future<void>.delayed(Duration.zero);
     });
   });
@@ -119,7 +131,9 @@ void main() {
     test('no instala ningún handler', () async {
       FlutterError.onError = previousFlutter;
       PlatformDispatcher.instance.onError = previousPlatform;
-      await DeepdotsPopups.init(publicKey: 'test-key', autoTrack: const DeepdotsAutoTrack(errors: false));
+      await DeepdotsPopups.init(
+          publicKey: 'test-key',
+          autoTrack: const DeepdotsAutoTrack(errors: false));
 
       expect(FlutterError.onError, previousFlutter);
       expect(PlatformDispatcher.instance.onError, previousPlatform);
@@ -129,7 +143,8 @@ void main() {
     });
 
     test('reportError manual sigue funcionando', () async {
-      await DeepdotsPopups.init(publicKey: 'test-key', autoTrack: const DeepdotsAutoTrack.none());
+      await DeepdotsPopups.init(
+          publicKey: 'test-key', autoTrack: const DeepdotsAutoTrack.none());
       await DeepdotsPopups.reportError(StateError('manual'));
       expect(reported().single['handled'], true);
     });
@@ -155,45 +170,61 @@ void main() {
       expect(previousFlutterErrors, hasLength(1));
     });
 
-    test('PlatformDispatcher.onError anterior recibe el error y su resultado se respeta', () async {
+    test(
+        'PlatformDispatcher.onError anterior recibe el error y su resultado se respeta',
+        () async {
       PlatformDispatcher.instance.onError = previousPlatform;
       await DeepdotsPopups.init(publicKey: 'test-key');
 
       final error = StateError('async');
-      final handled = PlatformDispatcher.instance.onError!(error, StackTrace.current);
+      final handled =
+          PlatformDispatcher.instance.onError!(error, StackTrace.current);
       await Future<void>.delayed(Duration.zero);
       expect(handled, isTrue);
       expect(previousPlatformErrors.single, same(error));
       expect(reported(), hasLength(1));
     });
 
-    test('sin handler anterior, PlatformDispatcher.onError devuelve false (comportamiento del engine)', () async {
+    test(
+        'sin handler anterior, PlatformDispatcher.onError devuelve false (comportamiento del engine)',
+        () async {
       PlatformDispatcher.instance.onError = null;
       await DeepdotsPopups.init(publicKey: 'test-key');
-      expect(PlatformDispatcher.instance.onError!(StateError('x'), StackTrace.current), isFalse);
+      expect(
+          PlatformDispatcher.instance.onError!(
+              StateError('x'), StackTrace.current),
+          isFalse);
     });
   });
 
   group('sin duplicados con reportError manual', () {
-    test('host con su propio FlutterError.onError que llama a reportError: un solo envío', () async {
-      FlutterError.onError = (d) => DeepdotsPopups.reportError(d.exception, stackTrace: d.stack);
+    test(
+        'host con su propio FlutterError.onError que llama a reportError: un solo envío',
+        () async {
+      FlutterError.onError =
+          (d) => DeepdotsPopups.reportError(d.exception, stackTrace: d.stack);
       await DeepdotsPopups.init(publicKey: 'test-key');
 
       FlutterError.onError!(details(StateError('dup')));
       await Future<void>.delayed(Duration.zero);
       expect(reported(), hasLength(1));
-      expect(reported().single['handled'], false, reason: 'gana el envío automático, el primero');
+      expect(reported().single['handled'], false,
+          reason: 'gana el envío automático, el primero');
     });
 
-    test('host que instala su handler DESPUÉS del init y encadena al del plugin: un solo envío', () async {
+    test(
+        'host que instala su handler DESPUÉS del init y encadena al del plugin: un solo envío',
+        () async {
       await DeepdotsPopups.init(publicKey: 'test-key');
       final pluginHandler = PlatformDispatcher.instance.onError!;
       PlatformDispatcher.instance.onError = (e, s) {
-        DeepdotsPopups.reportError(e, stackTrace: s, severity: 'fatal', handled: false);
+        DeepdotsPopups.reportError(e,
+            stackTrace: s, severity: 'fatal', handled: false);
         return pluginHandler(e, s);
       };
 
-      PlatformDispatcher.instance.onError!(StateError('dup'), StackTrace.current);
+      PlatformDispatcher.instance.onError!(
+          StateError('dup'), StackTrace.current);
       await Future<void>.delayed(Duration.zero);
       expect(reported(), hasLength(1));
     });
@@ -206,7 +237,8 @@ void main() {
       expect(reported(), hasLength(2));
     });
 
-    test('reportError manual con el mismo objeto dos veces: un solo envío', () async {
+    test('reportError manual con el mismo objeto dos veces: un solo envío',
+        () async {
       await DeepdotsPopups.init(publicKey: 'test-key');
       final error = StateError('same');
       await DeepdotsPopups.reportError(error);
