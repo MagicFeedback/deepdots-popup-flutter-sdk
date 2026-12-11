@@ -1,3 +1,9 @@
+## 1.3.2
+
+* Native Deepdots SDK 0.8.2 (was 0.8.1), published on Maven Central and DeepdotsSDK-SPM. When the app
+  sets no user id, the SDK no longer creates a contact just for opening the app; the contact is
+  created on the first popup event (DD-1060). Nothing to change in the app.
+
 ## 1.3.1
 
 * Native Deepdots SDK 0.8.1 (was 0.8.0), published on Maven Central and DeepdotsSDK-SPM. It brings
