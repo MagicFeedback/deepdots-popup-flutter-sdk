@@ -79,8 +79,9 @@ the same error is sent only once. `reportError` stays for errors you catch yours
 
 If your app runs inside `runZonedGuarded` (the older Sentry and Crashlytics setup), uncaught async
 errors go to that zone's handler and never reach `PlatformDispatcher.onError`, so the plugin does
-not see them. Call `DeepdotsPopups.reportError(error, stackTrace: stack)` from the zone handler,
-or move to `PlatformDispatcher.instance.onError`, which both tools now recommend.
+not see them. Call
+`DeepdotsPopups.reportError(error, stackTrace: stack, severity: 'fatal', handled: false)` from the
+zone handler, or move to `PlatformDispatcher.instance.onError`, which both tools now recommend.
 
 ## API
 
