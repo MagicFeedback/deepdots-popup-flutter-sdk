@@ -3,8 +3,8 @@ require 'fileutils'
 
 # SDK nativo de Deepdots (KMP). Mismo zip y checksum que el paquete SPM
 # (MagicFeedback/DeepdotsSDK-SPM); la versión tiene que coincidir con la de Package.swift.
-DEEPDOTS_SDK_VERSION = '0.8.1'
-DEEPDOTS_SDK_SHA256 = '2a55a7ea239f987345fcaa346147cc969c15b71f3c6dcaad711d7b17483b2f19'
+DEEPDOTS_SDK_VERSION = '0.8.2'
+DEEPDOTS_SDK_SHA256 = 'dcef53c17a0d3402f5c0135f7501d6a46a8b9423871f7988f01ee90e5209f56d'
 DEEPDOTS_SDK_URL = "https://github.com/MagicFeedback/DeepdotsSDK-SPM/releases/download/#{DEEPDOTS_SDK_VERSION}/DeepdotsSDK-#{DEEPDOTS_SDK_VERSION}.xcframework.zip"
 
 # Flutter instala los plugins como pods locales (`:path`), y CocoaPods no ejecuta
@@ -31,7 +31,7 @@ end
 
 Pod::Spec.new do |s|
   s.name             = 'deepdots_popups'
-  s.version          = '1.3.1'
+  s.version          = '1.3.2'
   s.summary          = 'Deepdots popups for Flutter, on top of the native Deepdots SDK.'
   s.description      = 'Flutter plugin that wraps the native Deepdots popup SDK (Android and iOS).'
   s.homepage         = 'https://github.com/MagicFeedback/deepdots-popup-flutter-sdk'
