@@ -14,7 +14,7 @@ let package = Package(
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
         // SDK nativo de Deepdots (KMP). Misma versión que DEEPDOTS_SDK_VERSION en el podspec.
-        .package(url: "https://github.com/MagicFeedback/DeepdotsSDK-SPM", exact: "0.8.2")
+        .package(url: "https://github.com/MagicFeedback/DeepdotsSDK-SPM", exact: "0.9.1")
     ],
     targets: [
         .target(

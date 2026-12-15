@@ -3,7 +3,7 @@ require 'fileutils'
 
 # SDK nativo de Deepdots (KMP). Mismo zip y checksum que el paquete SPM
 # (MagicFeedback/DeepdotsSDK-SPM); la versión tiene que coincidir con la de Package.swift.
-DEEPDOTS_SDK_VERSION = '0.8.2'
+DEEPDOTS_SDK_VERSION = '0.9.1'
 DEEPDOTS_SDK_SHA256 = 'dcef53c17a0d3402f5c0135f7501d6a46a8b9423871f7988f01ee90e5209f56d'
 DEEPDOTS_SDK_URL = "https://github.com/MagicFeedback/DeepdotsSDK-SPM/releases/download/#{DEEPDOTS_SDK_VERSION}/DeepdotsSDK-#{DEEPDOTS_SDK_VERSION}.xcframework.zip"
 

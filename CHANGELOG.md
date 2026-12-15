@@ -1,5 +1,9 @@
 ## Unreleased
 
+## 1.4.0
+
+* Native SDK 0.9.1 (Android `shared-android`, iOS `DeepdotsSDK-SPM`). Screens, lifecycle and clicks are detected in native with the `autoTrack` options.
+
 * Uncaught Dart errors reach Deepdots with no host code. `init()` installs `FlutterError.onError`
   (framework errors, reported as `error`) and `PlatformDispatcher.instance.onError` (uncaught
   async errors, reported as `fatal`), both with `handled: false`. It installs them once and always
